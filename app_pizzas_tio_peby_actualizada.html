@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzas El Tío Peby</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#fff4e6;
+text-align:center;
+}
+
+header{
+background:#c62828;
+color:white;
+padding:20px;
+font-size:28px;
+font-weight:bold;
+}
+
+img{
+width:90%;
+max-width:400px;
+border-radius:16px;
+margin-top:15px;
+}
+
+.telefono{
+font-size:18px;
+margin-top:5px;
+color:#333;
+}
+
+.menu{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:14px;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.menu h2{
+margin-top:0;
+}
+
+.pizza{
+font-size:18px;
+margin:8px 0;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:16px 28px;
+font-size:18px;
+border-radius:12px;
+cursor:pointer;
+margin:15px;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.formulario{
+display:none;
+background:white;
+margin:20px;
+padding:20px;
+border-radius:14px;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+input, select{
+width:90%;
+padding:12px;
+margin:8px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+footer{
+margin-top:30px;
+padding:15px;
+font-size:14px;
+color:#555;
+}
+</style>
+</head>
+
+<body>
+
+<header>Pizzas El Tío Peby</header>
+
+<div class="telefono">📞 Pedidos: 3816105266</div>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Pizza_calabresa.jpg">
+
+<div class="menu">
+<h2>Menú de Pizzas</h2>
+
+<div class="pizza">🍕 Muzzarella — $8500</div>
+<div class="pizza">🍕 Napolitana — $9500</div>
+<div class="pizza">🍕 Calabresa — $10000</div>
+<div class="pizza">🍕 Fugazzeta — $9800</div>
+<div class="pizza">🍕 Especial — $11000</div>
+
+</div>
+
+<button onclick="abrirPedido()">Tomar mi pedido</button>
+
+<div class="formulario" id="formulario">
+
+<h2>Datos del Cliente</h2>
+
+<input type="text" id="nombre" placeholder="Nombre del cliente">
+<input type="tel" id="celular" placeholder="Número de celular">
+<input type="text" id="domicilio" placeholder="Domicilio">
+
+<select id="pizza">
+<option>Elegir pizza</option>
+<option>Muzzarella</option>
+<option>Napolitana</option>
+<option>Calabresa</option>
+<option>Fugazzeta</option>
+<option>Especial</option>
+</select>
+
+<button onclick="enviarPedido()">Enviar pedido por WhatsApp</button>
+
+</div>
+
+<footer>
+Pedidos al WhatsApp: 3816105266
+</footer>
+
+<script>
+
+function abrirPedido(){
+document.getElementById("formulario").style.display="block";
+}
+
+function enviarPedido(){
+
+let nombre=document.getElementById("nombre").value;
+let celular=document.getElementById("celular").value;
+let domicilio=document.getElementById("domicilio").value;
+let pizza=document.getElementById("pizza").value;
+
+let mensaje="Pedido de Pizza%0A"
++"Nombre: "+nombre+"%0A"
++"Celular: "+celular+"%0A"
++"Domicilio: "+domicilio+"%0A"
++"Pizza: "+pizza;
+
+window.open("https://wa.me/5493816105266?text="+mensaje,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
